@@ -5,13 +5,13 @@ const provider = new ethers.providers.JsonRpcProvider(
 );
 
 // 🔑 Private key from Ganache (WITHOUT 0x)
-const privateKey = "bd664d4e9ba68811598091aac4a7f44cf19d3b52ea587ae3666111c44fd494c6";
+const privateKey = "754ca5d521b4ed906de1f9f8c6fb6869c6e150f75ee6bb68cdc22e5c79c9a6ab";
 
 // Wallet
 const wallet = new ethers.Wallet(privateKey, provider);
 
 // 📄 Contract details
-const contractAddress = "0xf8e81D47203A594245E36C48e151709F0C19fBe8";
+const contractAddress = "0x358AA13c52544ECCEF6B0ADD0f801012ADAD5eE3";
 const contractABI = [
 	{
 		"inputs": [

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Election Results</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .chart-container {
+      width: 750px;
+      height: 380px;
+      margin: 40px auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chart-container">
+  <canvas id="resultsChart"></canvas>
+</div>
+
+<script>
+async function loadResults() {
+  const res = await fetch("http://localhost:3000/results");
+  const data = await res.json();
+
+  // 1️⃣ Sort by seats descending
+  data.sort((a, b) => b.seats - a.seats);
+
+  // 2️⃣ Take top 5
+  const top5 = data.slice(0, 5);
+
+  // 3️⃣ Combine rest into OTHERS
+  const othersSeats = data
+    .slice(5)
+    .reduce((sum, p) => sum + p.seats, 0);
+
+  if (othersSeats > 0) {
+    top5.push({ _id: "OTHERS", seats: othersSeats });
+  }
+
+  const labels = top5.map(p => p._id);
+  const seats = top5.map(p => p.seats);
+
+  const colors = [
+    "#ff9933", // BJP
+    "#2ecc71", // INC
+    "#1f77b4", // BSP
+    "#e74c3c", // TRS
+    "#17becf", // AITC
+    "#7f8c8d"  // OTHERS
+  ];
+
+  new Chart(document.getElementById("resultsChart"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{
+        label: "seats",
+        data: seats,
+        backgroundColor: colors,
+        borderRadius: 5
+      }]
+    },
+    options: {
+      plugins: {
+        title: {
+          display: true,
+          text: "Party-wise Seats Won",
+          font: { size: 16, weight: "bold" }
+        },
+        legend: {
+          position: "bottom"
+        }
+      },
+      scales: {
+        x: {
+          ticks: { maxRotation: 45, minRotation: 45 },
+          grid: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1 },
+          title: {
+            display: true,
+            text: "Number of Seats"
+          },
+          grid: {
+            borderDash: [4, 4]
+          }
+        }
+      }
+    }
+  });
+}
+
+loadResults();
+</script>
+
+</body>
+</html>
